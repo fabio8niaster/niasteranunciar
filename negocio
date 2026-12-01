@@ -1,0 +1,115 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import fabio from "@/assets/fabio.jpg.asset.json";
+import googleBusiness from "@/assets/google-meu-negocio.svg.asset.json";
+import googleAds from "@/assets/google-ads.svg.asset.json";
+import meta from "@/assets/meta.svg.asset.json";
+import { Workflow, TrendingUp } from "lucide-react";
+import { Header, HeroVideo, Footer, Faq, OndeAtendemos, Depoimentos, Check, WaButton, FloatingWa } from "@/components/Site";
+import { MSG, SITE, orgJsonLd, personJsonLd, faqJsonLd, pageHead } from "@/lib/site";
+
+const TITLE = "Marketing Local em Arembepe e Litoral Norte | NIASTER";
+const DESC = "Google Meu Negócio, Google Ads e gestão de vendas em Arembepe, Camaçari e Litoral Norte da Bahia. Marketing local e produção com drone para seu negócio.";
+
+const faq = [
+  { q: "O que é o Perfil da Empresa no Google (Google Meu Negócio)?", a: "É a ficha gratuita que mostra sua empresa no Google Maps e na busca, com endereço, horário, fotos e avaliações. Otimizamos essa ficha para você aparecer quando alguém procura seu serviço na região." },
+  { q: "Vocês fazem Google Ads para imobiliárias e pousadas?", a: "Sim. Criamos e acompanhamos campanhas de Google Ads e Meta Ads para imobiliárias, pousadas, construtoras e comércios do Litoral Norte e de Camaçari." },
+  { q: "O que é a gestão de processos de vendas (Kaizen)?", a: "É organizar o caminho do cliente, do primeiro contato ao fechamento, para encontrar onde as vendas se perdem e corrigir aos poucos, com dados." },
+  { q: "Quanto custa?", a: "Os serviços de marketing local são orçados conforme o seu negócio. Peça um diagnóstico pelo WhatsApp." },
+];
+
+export const Route = createFileRoute("/")({
+  head: () => pageHead({ title: TITLE, desc: DESC, path: "/", jsonLd: [orgJsonLd(), personJsonLd(fabio.url), faqJsonLd(faq)] }),
+  component: Home,
+});
+
+const pilares = [
+  { t: "Google Meu Negócio", d: "Otimização do Perfil da Empresa no Google para aparecer no Google Maps, receber mais ligações e conquistar avaliações no Google.", items: ["Ficha completa e verificada", "Fotos, serviços e categorias certas", "Estratégia de avaliações no Google"] },
+  { t: "Google Ads e Meta Ads", d: "Gestor de tráfego em Camaçari para imobiliárias, pousadas e construtoras. Anúncios que levam ao WhatsApp.", items: ["Campanhas por cidade e serviço", "Acompanhamento de conversões", "Relatório simples de resultados"] },
+  { t: "Gestão de processos de vendas", d: "Método Kaizen aplicado ao seu atendimento: diagnóstico, dados e melhoria contínua.", items: ["Diagnóstico do fluxo de vendas", "Coleta e análise de dados", "Otimização do atendimento"] },
+];
+
+function BrandIcon({ src, label, color }: { src: string; label: string; color: string }) {
+  const m = { maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` } as const;
+  return (
+    <span role="img" aria-label={label} className={`grid h-12 w-12 place-items-center rounded-2xl ${color}/10`}>
+      <span className={`h-7 w-7 ${color} [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]`} style={m} />
+    </span>
+  );
+}
+
+function Home() {
+  return (
+    <>
+      <Header dark />
+      <main>
+        <HeroVideo>
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Marketing local · Litoral Norte da Bahia</p>
+          <h1 className="mx-auto mt-3 max-w-4xl text-4xl font-bold leading-[1.05] md:text-6xl">Google Meu Negócio e Google Ads para captar clientes no Litoral Norte da Bahia</h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg opacity-90">A NIASTER ajuda comércios, imobiliárias, pousadas e construtoras de Camaçari, Lauro de Freitas e da Linha Verde a aparecer no Google Maps, anunciar no Google Ads e organizar o processo de vendas. Atendemos de Vilas do Atlântico a Costa do Sauípe.</p>
+          <div className="mt-8 flex justify-center">
+            <WaButton text={MSG.home} button="hero" label="Quero um diagnóstico grátis" />
+          </div>
+        </HeroVideo>
+
+        <section className="bg-sand py-20">
+          <div className="mx-auto max-w-6xl px-5">
+            <h2 className="text-center text-3xl font-bold text-gradient-brand md:text-5xl">Como trazemos clientes para o seu negócio</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {pilares.map((p) => (
+                <article key={p.t} className="flex flex-col rounded-3xl bg-card p-8">
+                  <div className="mb-5 flex h-12 items-center gap-3">
+                    {p.t === "Google Meu Negócio" ? (
+                      <BrandIcon src={googleBusiness.url} label="Google Meu Negócio" color="bg-brand-gmn" />
+                    ) : p.t === "Google Ads e Meta Ads" ? (
+                      <>
+                        <BrandIcon src={googleAds.url} label="Google Ads" color="bg-brand-ads" />
+                        <BrandIcon src={meta.url} label="Meta Ads" color="bg-brand-meta" />
+                      </>
+                    ) : (
+                      <span role="img" aria-label="Fluxo de processos e crescimento das vendas" className="flex items-center gap-3">
+                        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-sales/10"><Workflow className="h-7 w-7 text-brand-sales" strokeWidth={2} aria-hidden="true" /></span>
+                        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-sales/10"><TrendingUp className="h-7 w-7 text-brand-sales" strokeWidth={2} aria-hidden="true" /></span>
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-2xl font-bold">{p.t}</h3>
+                  <p className="mt-2 text-muted-foreground">{p.d}</p>
+                  <ul className="mt-5 space-y-2 text-sm">{p.items.map((i) => <Check key={i}>{i}</Check>)}</ul>
+                </article>
+              ))}
+            </div>
+            <p className="mt-8"><Link to="/servicos" className="font-semibold text-secondary underline">Ver todos os serviços de marketing local</Link></p>
+          </div>
+        </section>
+
+        <section className="bg-deep py-20 text-deep-foreground">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[3fr_2fr]">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Imagem que vende</p>
+              <h2 className="mt-2 text-3xl font-bold md:text-4xl">Fotos e vídeos aéreos com drone para seus anúncios</h2>
+              <p className="mt-4 opacity-85">Imóveis, terrenos e pousadas ganham destaque com imagens aéreas. Planos a partir de R$ 350.</p>
+            </div>
+            <Link to="/drone-litoral-norte-bahia" className="inline-flex justify-center rounded-full border border-deep-foreground/50 px-7 py-4 font-extrabold">Conhecer a filmagem com drone na Bahia</Link>
+          </div>
+        </section>
+
+        <Depoimentos />
+
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[2fr_3fr]">
+          <img src={fabio.url} alt={`${SITE.leader}, piloto de drone certificado e consultor de vendas em Arembepe, Bahia`} loading="lazy" width={1446} height={1920} className="aspect-[4/5] w-full rounded-3xl object-cover" />
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-secondary">Quem está por trás da NIASTER</p>
+            <h2 className="mt-2 text-3xl font-bold md:text-5xl">Eu sou {SITE.leader}</h2>
+            <p className="mt-5 text-muted-foreground">Trabalhei mais de 10 anos com qualidade na Continental Pneus, multinacional alemã presente em mais de 150 países. Desde 2019 uso esse método para ajudar empresários a organizar as vendas, corrigir falhas no atendimento e usar a internet para crescer de forma constante. Também sou piloto de drone certificado no Brasil e em Portugal.</p>
+          </div>
+        </section>
+
+        <OndeAtendemos />
+        <Faq items={faq} />
+        <div className="pb-20 text-center"><WaButton text={MSG.home} button="faq" label="Pedir diagnóstico no WhatsApp" /></div>
+      </main>
+      <Footer />
+      <FloatingWa text={MSG.home} />
+    </>
+  );
+}
